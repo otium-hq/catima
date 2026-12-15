@@ -92,6 +92,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".otiumpay.WalletActivity"
+            android:label="@string/wallet"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
             android:name=".AboutActivity"
             android:label="@string/about"
             android:theme="@style/AppTheme.NoActionBar" />

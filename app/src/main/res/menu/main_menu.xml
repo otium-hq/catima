@@ -3,6 +3,10 @@
       xmlns:tools="http://schemas.android.com/tools"
       tools:context="protect.card_locker.MainActivity">
     <item
+        android:id="@+id/action_wallet"
+        android:title="@string/wallet"
+        app:showAsAction="always"/>
+    <item
         android:id="@+id/action_search"
         android:title="@string/action_search"
         android:icon="@drawable/ic_search_white"

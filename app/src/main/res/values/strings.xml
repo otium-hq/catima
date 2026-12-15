@@ -397,4 +397,12 @@
     <string name="wear_bt_critical_error_channel_name">Wear OS sync critical error</string>
     <string name="android_blocked_startup">Android blocked starting the Wear OS service</string>
     <string name="view_more">View more</string>
+    <string name="wallet">Wallet</string>
+    <string name="wallet_card_scheme">OTIUM Pay</string>
+    <string name="wallet_demo_badge">DEMO · public test card, no real money</string>
+    <string name="wallet_card_holder">CARDHOLDER</string>
+    <string name="wallet_pay_button">Simulate tap · $12.34</string>
+    <string name="wallet_approved">Approved · %1$s</string>
+    <string name="wallet_declined">Declined · code %1$d</string>
+    <string name="wallet_history">Earlier taps</string>
 </resources>

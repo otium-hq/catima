@@ -785,6 +785,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
                 )
                 return true
             }
+            R.id.action_wallet -> {
+                startActivity(Intent(applicationContext, protect.card_locker.otiumpay.WalletActivity::class.java))
+                return true
+            }
             R.id.action_about -> {
                 startActivity(
                     Intent(applicationContext, AboutActivity::class.java)
