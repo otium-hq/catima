@@ -405,4 +405,18 @@
     <string name="wallet_approved">Approved · %1$s</string>
     <string name="wallet_declined">Declined · code %1$d</string>
     <string name="wallet_history">Earlier taps</string>
+    <string name="wallet_add">Add card</string>
+    <string name="wallet_remove">Remove</string>
+    <string name="wallet_set_default">Set default</string>
+    <string name="wallet_lock">Lock</string>
+    <string name="wallet_unlock">Unlock</string>
+    <string name="wallet_default">Default</string>
+    <string name="wallet_locked">Locked</string>
+    <string name="wallet_add_title">Add payment card</string>
+    <string name="wallet_field_scheme">Scheme</string>
+    <string name="wallet_field_last4">Last 4</string>
+    <string name="wallet_field_expiry">Expiry (YYMM)</string>
+    <string name="wallet_field_holder">Cardholder</string>
+    <string name="wallet_cancel">Cancel</string>
+    <string name="wallet_save">Save</string>
 </resources>

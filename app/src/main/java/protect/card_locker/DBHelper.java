@@ -30,7 +30,7 @@ import protect.card_locker.contentprovider.CardsContentProvider;
 public class DBHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "Catima.db";
     public static final int ORIGINAL_DATABASE_VERSION = 1;
-    public static final int DATABASE_VERSION = 20;
+    public static final int DATABASE_VERSION = 21;
 
     // NB: changing these values requires a migration
     public static final int DEFAULT_ZOOM_LEVEL = 100;
@@ -75,6 +75,27 @@ public class DBHelper extends SQLiteOpenHelper {
         public static final String ID = "rowid"; // This should NEVER be changed
         public static final String STORE = "store";
         public static final String NOTE = "note";
+    }
+
+    public static class PaymentCardDb {
+        public static final String TABLE = "payment_cards";
+        public static final String ID = "_id";
+        public static final String SCHEME = "scheme";
+        public static final String LAST4 = "last4";
+        public static final String EXPIRY = "expiry";
+        public static final String HOLDER = "holder";
+        public static final String IS_DEFAULT = "is_default";
+        public static final String LOCKED = "locked";
+    }
+
+    public static class PaymentTapDb {
+        public static final String TABLE = "payment_taps";
+        public static final String ID = "_id";
+        public static final String CARD_ID = "card_id";
+        public static final String ATC = "atc";
+        public static final String AMOUNT_CENTS = "amount_cents";
+        public static final String CODE = "code";
+        public static final String TIMESTAMP = "timestamp";
     }
 
     public enum LoyaltyCardOrder {
@@ -133,6 +154,23 @@ public class DBHelper extends SQLiteOpenHelper {
                 LoyaltyCardDbIdsGroups.cardID + " INTEGER," +
                 LoyaltyCardDbIdsGroups.groupID + " TEXT," +
                 "primary key (" + LoyaltyCardDbIdsGroups.cardID + "," + LoyaltyCardDbIdsGroups.groupID + "))");
+
+        // OTIUM Pay payment cards: metadata only, never a full PAN or keys
+        db.execSQL("CREATE TABLE " + PaymentCardDb.TABLE + "(" +
+                PaymentCardDb.ID + " INTEGER primary key autoincrement," +
+                PaymentCardDb.SCHEME + " TEXT not null," +
+                PaymentCardDb.LAST4 + " TEXT not null," +
+                PaymentCardDb.EXPIRY + " TEXT not null," +
+                PaymentCardDb.HOLDER + " TEXT not null," +
+                PaymentCardDb.IS_DEFAULT + " INTEGER DEFAULT '0'," +
+                PaymentCardDb.LOCKED + " INTEGER DEFAULT '0')");
+        db.execSQL("CREATE TABLE " + PaymentTapDb.TABLE + "(" +
+                PaymentTapDb.ID + " INTEGER primary key autoincrement," +
+                PaymentTapDb.CARD_ID + " INTEGER not null," +
+                PaymentTapDb.ATC + " INTEGER not null," +
+                PaymentTapDb.AMOUNT_CENTS + " INTEGER not null," +
+                PaymentTapDb.CODE + " INTEGER not null," +
+                PaymentTapDb.TIMESTAMP + " INTEGER not null)");
 
         // create FTS search table
         db.execSQL("CREATE VIRTUAL TABLE " + LoyaltyCardDbFTS.TABLE + " USING fts4(" +
@@ -497,6 +535,24 @@ public class DBHelper extends SQLiteOpenHelper {
 
             db.setTransactionSuccessful();
             db.endTransaction();
+        }
+
+        if (oldVersion < 21 && newVersion >= 21) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS " + PaymentCardDb.TABLE + "(" +
+                    PaymentCardDb.ID + " INTEGER primary key autoincrement," +
+                    PaymentCardDb.SCHEME + " TEXT not null," +
+                    PaymentCardDb.LAST4 + " TEXT not null," +
+                    PaymentCardDb.EXPIRY + " TEXT not null," +
+                    PaymentCardDb.HOLDER + " TEXT not null," +
+                    PaymentCardDb.IS_DEFAULT + " INTEGER DEFAULT '0'," +
+                    PaymentCardDb.LOCKED + " INTEGER DEFAULT '0')");
+            db.execSQL("CREATE TABLE IF NOT EXISTS " + PaymentTapDb.TABLE + "(" +
+                    PaymentTapDb.ID + " INTEGER primary key autoincrement," +
+                    PaymentTapDb.CARD_ID + " INTEGER not null," +
+                    PaymentTapDb.ATC + " INTEGER not null," +
+                    PaymentTapDb.AMOUNT_CENTS + " INTEGER not null," +
+                    PaymentTapDb.CODE + " INTEGER not null," +
+                    PaymentTapDb.TIMESTAMP + " INTEGER not null)");
         }
 
     }
